@@ -577,7 +577,7 @@ jobs:
 
       - name: Download Agent SDK (built by the unprivileged deps job)
         if: steps.pr.outputs.number != ''
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: agent-sdk-node-modules
           path: /tmp/agent-sdk
@@ -1786,7 +1786,7 @@ jobs:
       - name: Download review-panel execution log
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: review-panel-execution
           path: /tmp/review-panel-execution
@@ -1937,7 +1937,7 @@ jobs:
       - name: Download review-panel execution log
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: review-panel-execution
           path: /tmp/review-panel-execution
@@ -2063,7 +2063,7 @@ jobs:
       - name: Download the Agent SDK (for the credential probe)
         if: steps.guard.outputs.proceed == 'true'
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: agent-sdk-node-modules
           path: /tmp/agent-sdk
@@ -2577,7 +2577,7 @@ jobs:
       - name: Collect the agent's output (untrusted data)
         if: always()
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: claude-fix-execution-output
           path: ${{ runner.temp }}/agent-output
