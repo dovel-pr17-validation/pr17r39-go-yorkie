@@ -307,7 +307,7 @@ jobs:
       # missing summary is reported there, not lost here.
       - name: Hand the summary to the publishing job
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: summary
           path: /tmp/summary.md
