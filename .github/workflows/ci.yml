@@ -78,7 +78,7 @@ jobs:
       # `**` covers `.gitignore` because the action matches with picomatch's
       # `{ dot: true }`; without that the last negation would be unreachable.
       - name: Does this pull request touch anything but documentation?
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         id: code-changed
         with:
           predicate-quantifier: every
@@ -109,7 +109,7 @@ jobs:
               - '!build/charts/**/.helmignore'
 
       - name: CI target check by path
-        uses: dorny/paths-filter@v3
+        uses: dorny/paths-filter@v4
         id: ci-target-check
         with:
           filters: |
